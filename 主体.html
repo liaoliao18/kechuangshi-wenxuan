@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主体</title>
+  <style>
+
+    /* 渐变+图片背景 */
+    body {
+
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image:
+         url('草地.png'), 
+         linear-gradient(to bottom, #ffc3a5a9, #f8d5a0b1, #f8eab0ab, #fdf7c0ab); /* 图片背景在渐变背景下层 */
+      background-size:
+         cover, 
+         cover;     
+      background-position:
+         center,
+         center; 
+      background-repeat:
+         no-repeat, 
+         no-repeat; 
+
+    }
+
+    /* 画架 */
+    #huajia {
+
+      width: 250px;
+      height: auto;
+      position: absolute;
+      left: 70px;
+      top: 375px;
+      z-index: 2;
+
+    }
+    
+    /* 调色盘 */
+    #tiaosepan {
+
+      width: 300px;
+      height: auto;
+      position: absolute;
+      right: 375px;
+      top: 420px;
+      z-index: 3;/* 调色盘在画板上方 */
+
+    }
+    
+    /* 画具 */
+    #huaju {
+      
+      width: 200px;
+      height: auto;
+      position: absolute;
+      left: 245px;
+      top: 720px;
+      z-index: 2;
+      transform: rotate(-4deg);
+      z-index: 3;/* 画具在画架上层 */
+    }
+
+    /* 画板 */
+    #huaban {
+
+      width: 800px;
+      height: 650px;
+      position: absolute;
+      left: 430px;
+      top: 50px;
+      z-index: 2;
+    }
+
+    /* 小人 */
+    #ren {
+
+      width: 300px;
+      height: auto;
+      position: absolute;
+      right: 50px;
+      top: 550px;
+      z-index: 2;
+    }
+
+  </style>
+
+  <script src="樱花.js"></script>
+  <script async src="logo按钮.js"></script>
+  <link rel="stylesheet" href="logo按钮.css">
+
+</head>
+
+<body>
+
+  <img class="under-button-image" src="科创logo.png" alt="下层装饰图"/>
+
+  <div class="image-container">
+
+    <img id="huajia" src="画架.png" alt="画架">
+    <img id="tiaosepan" src="调色盘.png" alt="调色盘">
+    <img id="huaju" src="画具.png" alt="调色盘2">
+    <img id="huaban" src="画板.png" alt="画板">
+    <img id="ren" src="人.png" alt="人">
+
+  </div>
+
+  <!--logo上层的圆形透明按钮 -->
+  <div class="button-container">
+      <button class="circle-button" id="openModal"></button>
+  </div>
+
+  <!-- 圆形按钮对应的弹窗 -->
+  <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h2>弹窗标题</h2>
+              <button class="close-btn" id="closeModal">&times;</button>
+          </div>
+          <div class="modal-body">
+              <p>这是一个白色布页面弹窗的内容区域。</p>
+              <p>你可以在这里放置任何内容。</p>
+          </div>
+      </div>
+  </div>
+
+</body>
+</html>
